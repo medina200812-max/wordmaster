@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+    .box{
+        background-color: antiquewhite;
+        border: 1px solid black;
+        width: 30px;
+        height: 30px;
+    }
+    .boxes{
+        display: grid;
+        grid-template-columns: repeat(5,1fr);
+        gap: 20px;
+    }
+  </style>
+  <body>
+    <div class="container">
+      <h1>Word Master</h1>
+      <hr />
+      <div class="boxes">
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+      </div>
+    </div>
+  </body>
+  <script>
+    const url="https://words.dev-apis.com/word-of-the-day";
+    const boxes=document.querySelectorAll(".box");
+    let currentRow=0;
+    async function add() {
+        let promise=await fetch(url);
+        let data=await promise.json();
+        let word=data.word.toLowerCase();
+
+        let v=[word[0], word[1],word[2],word[3], word[4]];
+
+        window.addEventListener("keydown", function(e){
+            let key=e.key.toLowerCase();
+            if(key.length===1){
+                for (let i=currentRow*5;i<currentRow*5+5;i++){
+                    if (boxes[i].textContent===""){
+                        boxes[i].textContent=key;
+                        break;
+                    }
+                }
+            }
+            if (key==="enter"){
+                let startIdx=currentRow*5;
+                let f="";
+                for (let i=0;i<5;i++){
+                    f+=boxes[startIdx+i].textContent;
+                }
+                if (f.length===5){
+                    for (let i=0; i<5;i++){
+                        let currentBox=boxes[startIdx+i];
+                        let letter=currentBox.textContent;
+                        if (letter===v[i]){
+                            currentBox.style.backgroundColor="green";
+                            currentBox.style.color="white";
+                        } else if(word.includes(letter)){
+                            currentBox.style.backgroundColor="goldenrod";
+                            currentBox.style.color="white";
+                        }else{
+                            currentBox.style.backgroundColor="red";
+                            currentBox.style.color="white";
+                        }
+                    }
+                    if (f===word){
+                        alert("greate your word is:" + word);
+                    }else{
+                        currentRow++;
+                        if(currentRow===6) alert("game over" + word);
+                    }
+                }
+            }
+        });
+        
+    }
+    add();
+  </script>
+</html>
